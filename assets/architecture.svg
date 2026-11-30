@@ -11,7 +11,7 @@
   <text x="238" y="54" font-family="Arial, sans-serif" font-size="17" fill="#222">Docker container: Python ETL</text>
 
   <rect x="20" y="98" width="175" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
-  <text x="107" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">Repository input</text>
+  <text x="107" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">CSV in the repo</text>
   <text x="107" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">data/nba_2015_finals.csv</text>
   <text x="107" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">12 team-game rows</text>
 
@@ -22,8 +22,8 @@
 
   <rect x="464" y="98" width="198" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
   <text x="563" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">transform()</text>
-  <text x="563" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Validate, deduplicate</text>
-  <text x="563" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Compute team totals</text>
+  <text x="563" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Check rows, remove repeats</text>
+  <text x="563" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Add up team results</text>
 
   <rect x="704" y="98" width="175" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
   <text x="791" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">load()</text>
@@ -31,16 +31,17 @@
   <text x="791" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">to /app/output</text>
 
   <rect x="925" y="98" width="175" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
-  <text x="1012" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">Host output</text>
+  <text x="1012" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">File on your computer</text>
   <text x="1012" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">output/team_summary.csv</text>
-  <text x="1012" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">persists after exit</text>
+  <text x="1012" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">saved after Docker stops</text>
 
   <path d="M195 148 H238" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
   <path d="M422 148 H460" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
   <path d="M662 148 H700" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
   <path d="M879 148 H921" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="212" y="225" font-family="Arial, sans-serif" font-size="12">COPY at build</text>
-  <text x="431" y="225" font-family="Arial, sans-serif" font-size="12">raw rows</text>
-  <text x="669" y="225" font-family="Arial, sans-serif" font-size="12">summary rows</text>
-  <text x="884" y="225" font-family="Arial, sans-serif" font-size="12">CSV bind mount</text>
+  <text x="212" y="225" font-family="Arial, sans-serif" font-size="12">CSV file</text>
+  <text x="431" y="225" font-family="Arial, sans-serif" font-size="12">game rows</text>
+  <text x="669" y="225" font-family="Arial, sans-serif" font-size="12">team summaries</text>
+  <text x="884" y="225" font-family="Arial, sans-serif" font-size="12">summary CSV</text>
+  <text x="238" y="256" font-family="Arial, sans-serif" font-size="12">The input CSV is copied into the image when it is built. No outside service is needed.</text>
 </svg>

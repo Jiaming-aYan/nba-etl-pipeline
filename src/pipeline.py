@@ -1,4 +1,4 @@
-"""Summarize NBA team-game records from a CSV file."""
+"""Make team summaries from NBA game rows."""
 
 import argparse
 import csv
@@ -27,7 +27,7 @@ class TransformResult:
 
 
 def extract(input_path: Path) -> list[dict[str, str]]:
-    """Read team-game rows and check that the expected columns exist."""
+    """Read the CSV and check its columns."""
     with input_path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         missing = set(INPUT_COLUMNS) - set(reader.fieldnames or [])
@@ -37,7 +37,7 @@ def extract(input_path: Path) -> list[dict[str, str]]:
 
 
 def transform(raw_rows: list[dict[str, str]]) -> TransformResult:
-    """Validate games, remove duplicate team-game rows, and summarize teams."""
+    """Check game rows and add up each team's results."""
     totals: dict[tuple[int, str], dict] = {}
     seen_games: set[tuple[str, str]] = set()
     result = TransformResult(rows=[])
@@ -99,7 +99,7 @@ def transform(raw_rows: list[dict[str, str]]) -> TransformResult:
 
 
 def load(rows: list[dict], output_path: Path) -> None:
-    """Save the summary CSV to a host-mounted directory."""
+    """Save the team summaries as a CSV."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=OUTPUT_COLUMNS, lineterminator="\n")
@@ -108,7 +108,7 @@ def load(rows: list[dict], output_path: Path) -> None:
 
 
 def run_pipeline(input_path: Path, output_path: Path) -> dict:
-    """Run all ETL stages and return useful run counts."""
+    """Run all three steps and count what happened."""
     started = perf_counter()
     raw_rows = extract(input_path)
     transformed = transform(raw_rows)
@@ -125,7 +125,7 @@ def run_pipeline(input_path: Path, output_path: Path) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Summarize NBA game records")
+    parser = argparse.ArgumentParser(description="Make NBA team summaries")
     parser.add_argument("--input", type=Path, default=Path("data/nba_2015_finals.csv"))
     parser.add_argument("--output", type=Path, default=Path("output/team_summary.csv"))
     args = parser.parse_args()

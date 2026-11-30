@@ -1,35 +1,38 @@
-# NBA game summary ETL
+# NBA Finals ETL
 
-This project turns NBA team-game records into a team summary. The included
-sample is the 2015 Cavaliers–Warriors Finals: six games, with one source row
-for each team in each game. It runs offline after the Docker image is built.
+I used game data from the 2015 NBA Finals to make a short team summary. The
+sample has 12 rows: six games, with one row for each team in each game. You can
+run the project with the sample already in this repo.
 
-![NBA ETL architecture](assets/architecture.svg)
+![How the pipeline works](assets/architecture.svg)
 
-## Data and steps
+## The data
 
-The input is `data/nba_2015_finals.csv`, a fixed subset of FiveThirtyEight's
+The sample is in `data/nba_2015_finals.csv`. I took it from FiveThirtyEight's
 [Historical NBA Elo data](https://github.com/fivethirtyeight/data/blob/master/nba-elo/README.md).
-See [data/README.md](data/README.md) for the selection rule and data credit.
+The [data notes](data/README.md) explain which rows I kept and credit the
+original source. No account, API key, or live download is needed to run it.
 
-1. **Extract:** `extract()` reads CSV rows and checks the required column names.
-2. **Transform:** `transform()` keeps NBA rows, parses the season, date, and
-   scores, rejects missing or inconsistent games, removes repeated team-game
-   rows, and sums games, wins, and points by season and team. It calculates
-   losses, point difference, and win percentage.
-3. **Load:** `load()` writes `team_summary.csv`. A bind mount makes the file
-   available in the host's `output/` folder after the container exits.
+## What the code does
 
-The sample contains no intentionally altered records. Tests create their own
-small invalid and duplicate records to check those behaviors.
+1. `extract()` reads the CSV and checks that the needed columns are there.
+2. `transform()` keeps NBA rows, checks the dates, scores, and W/L results,
+   skips bad rows, and removes repeated team-game rows. It then adds up each
+   team's games, wins, and points, and works out losses, point difference, and
+   win percentage.
+3. `load()` saves the two team summaries to `output/team_summary.csv`. The
+   `output` folder is mounted from your computer, so the file is still there
+   after Docker stops.
 
-## Build, run, and test
+The sample itself has no made-up bad rows. The tests make a few small bad and
+duplicate rows to check that the code handles them.
 
-Docker is the only host requirement. No accounts, API keys, environment
-variables, or host Python packages are needed. Run these commands from the
-repository folder.
+## Run it
 
-**PowerShell (Windows):**
+You only need Docker on your computer. There are no other packages or settings
+to add. Run these commands from the repo folder.
+
+**Windows PowerShell:**
 
 ```powershell
 docker build -t nba-etl:1.0 .
@@ -38,7 +41,7 @@ docker run --rm --mount "type=bind,source=$((Get-Location).Path)\output,target=/
 docker run --rm nba-etl:1.0 python -m unittest discover -s tests -v
 ```
 
-**Bash (macOS/Linux):**
+**macOS/Linux:**
 
 ```bash
 docker build -t nba-etl:1.0 .
@@ -47,16 +50,15 @@ docker run --rm --mount "type=bind,source=$(pwd)/output,target=/app/output" nba-
 docker run --rm nba-etl:1.0 python -m unittest discover -s tests -v
 ```
 
-After the build and directory setup, the `docker run` line runs the entire
-pipeline on the included sample. The separate test command runs seven tests
-inside the image, reports pass/fail, and exits nonzero if a test fails.
-The same image build, pipeline run, output comparison, and container tests also
-run in GitHub Actions on each push.
+After the build and folder setup, the first `docker run` command runs the
+whole pipeline. The second one runs all seven tests inside Docker. It shows
+which tests pass or fail and returns an error if a test fails. GitHub Actions
+runs the same build, pipeline, output check, and tests after each push.
 
-## Expected result
+## Output
 
-The output remains at **`output/team_summary.csv` on the host**. It should
-match [`expected/team_summary.csv`](expected/team_summary.csv):
+The saved file is **`output/team_summary.csv` on your computer**. It should
+have the same values as [`expected/team_summary.csv`](expected/team_summary.csv):
 
 ```csv
 season,team,games,wins,losses,points_for,points_against,point_diff,win_pct
@@ -64,14 +66,15 @@ season,team,games,wins,losses,points_for,points_against,point_diff,win_pct
 2015,GSW,6,4,2,604,561,43,0.667
 ```
 
-The run also prints records read, rejected, deduplicated, filtered, written,
-elapsed time, and the output path. For the included sample, it reads 12 rows,
-rejects 0, removes 0 duplicates, and writes 2 summary rows.
+The script also prints how many rows it read, skipped, and wrote, plus how
+long it took. With this sample, it reads 12 rows, skips none, and writes two
+summary rows.
 
 ## Credits and license
 
-Game records: FiveThirtyEight's [Historical NBA Elo dataset](https://github.com/fivethirtyeight/data/blob/master/nba-elo/README.md),
-which credits Basketball-Reference for game information. FiveThirtyEight's
-[repository README](https://github.com/fivethirtyeight/data/blob/master/README.md)
-lists its data under CC BY 4.0. The pipeline code and documentation in this
-repository are released under the [MIT License](LICENSE).
+The game data comes from FiveThirtyEight's
+[Historical NBA Elo dataset](https://github.com/fivethirtyeight/data/blob/master/nba-elo/README.md).
+FiveThirtyEight credits Basketball-Reference for the game information and
+[lists its data under CC BY 4.0](https://github.com/fivethirtyeight/data/blob/master/README.md).
+I used the [MIT License](LICENSE) for my code. That license does not replace
+the license for the original game data.
