@@ -95,8 +95,10 @@ A GitHub Actions runner also pulls the published image, runs it in the cloud,
 checks the CSV, and saves the output and run counts as a downloadable artifact.
 The [release run](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46528851282)
 shows the image being published and run. I also kept a copy of that run's files
-in [`evidence/`](evidence/). The regular build check runs the public image on a
-new cloud runner without signing in to GHCR.
+in [`evidence/`](evidence/). The
+[public-image check](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46529553480)
+runs it on a new cloud runner without signing in to GHCR and saves another
+artifact.
 
 ## Credits and license
 
