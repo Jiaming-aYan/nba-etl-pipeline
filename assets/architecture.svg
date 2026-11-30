@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310" role="img" aria-labelledby="title desc">
+  <title id="title">NBA ETL pipeline architecture</title>
+  <desc id="desc">A host CSV enters a Python Docker container, passes through extract, transform, and load functions, and is saved to a host-mounted output CSV.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="310" fill="white"/>
+  <rect x="215" y="28" width="690" height="245" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="238" y="54" font-family="Arial, sans-serif" font-size="17" fill="#222">Docker container: Python ETL</text>
+
+  <rect x="20" y="98" width="175" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
+  <text x="107" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">Repository input</text>
+  <text x="107" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">data/nba_2015_finals.csv</text>
+  <text x="107" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">12 team-game rows</text>
+
+  <rect x="242" y="98" width="180" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
+  <text x="332" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">extract()</text>
+  <text x="332" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Read CSV</text>
+  <text x="332" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Check columns</text>
+
+  <rect x="464" y="98" width="198" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
+  <text x="563" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">transform()</text>
+  <text x="563" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Validate, deduplicate</text>
+  <text x="563" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Compute team totals</text>
+
+  <rect x="704" y="98" width="175" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
+  <text x="791" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">load()</text>
+  <text x="791" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Write summary CSV</text>
+  <text x="791" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">to /app/output</text>
+
+  <rect x="925" y="98" width="175" height="100" rx="4" fill="#f4f4f4" stroke="#222"/>
+  <text x="1012" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">Host output</text>
+  <text x="1012" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">output/team_summary.csv</text>
+  <text x="1012" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">persists after exit</text>
+
+  <path d="M195 148 H238" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M422 148 H460" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M662 148 H700" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M879 148 H921" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="212" y="225" font-family="Arial, sans-serif" font-size="12">COPY at build</text>
+  <text x="431" y="225" font-family="Arial, sans-serif" font-size="12">raw rows</text>
+  <text x="669" y="225" font-family="Arial, sans-serif" font-size="12">summary rows</text>
+  <text x="884" y="225" font-family="Arial, sans-serif" font-size="12">CSV bind mount</text>
+</svg>
