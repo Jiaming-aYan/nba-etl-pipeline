@@ -11,7 +11,7 @@ SAMPLE = ROOT / "data" / "nba_2015_finals.csv"
 EXPECTED = ROOT / "expected" / "team_summary.csv"
 
 
-def read_csv(path: Path) -> list[dict[str, str]]:
+def read_csv(path):
     with path.open(newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
 
@@ -40,27 +40,27 @@ class PipelineTests(unittest.TestCase):
 
     def test_transform_calculates_wins_and_point_difference(self):
         result = transform([game()])
-        self.assertEqual(result.rows[0]["team"], "GSW")
-        self.assertEqual(result.rows[0]["wins"], 1)
-        self.assertEqual(result.rows[0]["point_diff"], 8)
-        self.assertEqual(result.rows[0]["win_pct"], "1.000")
+        self.assertEqual(result["rows"][0]["team"], "GSW")
+        self.assertEqual(result["rows"][0]["wins"], 1)
+        self.assertEqual(result["rows"][0]["point_diff"], 8)
+        self.assertEqual(result["rows"][0]["win_pct"], "1.000")
 
     def test_missing_score_is_rejected(self):
         bad = game(points="")
         bad["game_id"] = "missing-score"
         result = transform([game(), bad])
-        self.assertEqual(result.rejected, 1)
-        self.assertEqual(result.rows[0]["games"], 1)
+        self.assertEqual(result["rejected"], 1)
+        self.assertEqual(result["rows"][0]["games"], 1)
 
     def test_duplicate_team_game_is_counted_once(self):
         result = transform([game(), game()])
-        self.assertEqual(result.duplicates, 1)
-        self.assertEqual(result.rows[0]["games"], 1)
+        self.assertEqual(result["duplicates"], 1)
+        self.assertEqual(result["rows"][0]["games"], 1)
 
     def test_load_saves_expected_fields_and_values(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "nested" / "summary.csv"
-            load(transform([game()]).rows, output)
+            load(transform([game()])["rows"], output)
             saved = read_csv(output)
             self.assertEqual(list(saved[0]), list(OUTPUT_COLUMNS))
             self.assertEqual(saved[0]["points_for"], "108")
@@ -78,8 +78,8 @@ class PipelineTests(unittest.TestCase):
         other_league = game()
         other_league["lg_id"] = "ABA"
         result = transform([other_league])
-        self.assertEqual(result.filtered_non_nba, 1)
-        self.assertEqual(result.rows, [])
+        self.assertEqual(result["filtered_non_nba"], 1)
+        self.assertEqual(result["rows"], [])
 
 
 if __name__ == "__main__":
