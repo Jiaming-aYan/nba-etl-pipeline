@@ -1,0 +1,57 @@
+name: Publish image and run in cloud
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the versioned image
+        run: docker build -t "ghcr.io/jiaming-ayan/nba-etl-pipeline:${GITHUB_REF_NAME#v}" .
+      - name: Run tests in Docker
+        run: docker run --rm "ghcr.io/jiaming-ayan/nba-etl-pipeline:${GITHUB_REF_NAME#v}" python -m unittest discover -s tests -v
+      - name: Sign in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the image
+        run: docker push "ghcr.io/jiaming-ayan/nba-etl-pipeline:${GITHUB_REF_NAME#v}"
+
+  cloud-run:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Sign in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pull and run the published image
+        run: |
+          set -o pipefail
+          mkdir -p cloud-output
+          docker pull "ghcr.io/jiaming-ayan/nba-etl-pipeline:${GITHUB_REF_NAME#v}"
+          docker run --rm --mount "type=bind,source=$PWD/cloud-output,target=/app/output" "ghcr.io/jiaming-ayan/nba-etl-pipeline:${GITHUB_REF_NAME#v}" | tee cloud-run-metrics.txt
+          cmp expected/team_summary.csv cloud-output/team_summary.csv
+      - name: Save the output and run counts
+        uses: actions/upload-artifact@v6
+        with:
+          name: nba-cloud-run-${{ github.run_number }}
+          path: |
+            cloud-output/team_summary.csv
+            cloud-run-metrics.txt
+          if-no-files-found: error

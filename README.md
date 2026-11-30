@@ -70,6 +70,29 @@ The script also prints how many rows it read, skipped, and wrote, plus how
 long it took. With this sample, it reads 12 rows, skips none, and writes two
 summary rows.
 
+## Extra credit runs
+
+The run counts and elapsed time are printed each time the script runs. I also
+published version `1.0.0` of the image to GitHub Container Registry. You can
+run that image without building it yourself. From the repo folder, use:
+
+**Windows PowerShell:**
+
+```powershell
+New-Item -ItemType Directory -Force output | Out-Null
+docker run --rm --mount "type=bind,source=$((Get-Location).Path)\output,target=/app/output" ghcr.io/jiaming-ayan/nba-etl-pipeline:1.0.0
+```
+
+**macOS/Linux:**
+
+```bash
+mkdir -p output
+docker run --rm --mount "type=bind,source=$(pwd)/output,target=/app/output" ghcr.io/jiaming-ayan/nba-etl-pipeline:1.0.0
+```
+
+A GitHub Actions runner also pulls the published image, runs it in the cloud,
+checks the CSV, and saves the output and run counts as a downloadable artifact.
+
 ## Credits and license
 
 The game data comes from FiveThirtyEight's
