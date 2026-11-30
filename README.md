@@ -74,7 +74,7 @@ summary rows.
 ## Extra credit runs
 
 The run counts and elapsed time are printed each time the script runs. I also
-published version `1.0.0` of the image to GitHub Container Registry. You can
+published version `1.0.1` of the image to GitHub Container Registry. You can
 run that [public image](https://github.com/Jiaming-aYan/nba-etl-pipeline/pkgs/container/nba-etl-pipeline)
 without building it yourself or signing in to GHCR. From the repo folder, use:
 
@@ -82,24 +82,21 @@ without building it yourself or signing in to GHCR. From the repo folder, use:
 
 ```powershell
 New-Item -ItemType Directory -Force output | Out-Null
-docker run --rm --mount "type=bind,source=$((Get-Location).Path)\output,target=/app/output" ghcr.io/jiaming-ayan/nba-etl-pipeline:1.0.0
+docker run --rm --mount "type=bind,source=$((Get-Location).Path)\output,target=/app/output" ghcr.io/jiaming-ayan/nba-etl-pipeline:1.0.1
 ```
 
 **macOS/Linux:**
 
 ```bash
 mkdir -p output
-docker run --rm --mount "type=bind,source=$(pwd)/output,target=/app/output" ghcr.io/jiaming-ayan/nba-etl-pipeline:1.0.0
+docker run --rm --mount "type=bind,source=$(pwd)/output,target=/app/output" ghcr.io/jiaming-ayan/nba-etl-pipeline:1.0.1
 ```
 
-A GitHub Actions runner also pulls the published image, runs it in the cloud,
-checks the CSV, and saves the output and run counts as a downloadable artifact.
-The [release run](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46528851282)
-shows the image being published and run. I also kept a copy of that run's files
-in [`evidence/`](evidence/). I also checked that the public image runs
-without signing in to GHCR in this
-[public-image check](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46529553480)
-and saved another artifact.
+The [v1.0.1 run](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46531230257)
+shows the image being published, then pulled and run on a second GitHub Actions
+runner without signing in to GHCR. It checked the CSV and saved the output and
+run counts as the `nba-cloud-run-2` artifact. I kept copies in
+[`evidence/`](evidence/).
 
 ## Credits and license
 
