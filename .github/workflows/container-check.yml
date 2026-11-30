@@ -2,6 +2,8 @@ name: Build and test
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 jobs:
@@ -18,3 +20,25 @@ jobs:
           cmp expected/team_summary.csv output/team_summary.csv
       - name: Run tests in Docker
         run: docker run --rm nba-etl:1.0 python -m unittest discover -s tests -v
+
+  run-public-image:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run the public image without signing in
+        run: |
+          set -o pipefail
+          mkdir -p public-output
+          docker run --rm --mount "type=bind,source=$PWD/public-output,target=/app/output" ghcr.io/jiaming-ayan/nba-etl-pipeline:1.0.0 | tee public-run-metrics.txt
+          cmp expected/team_summary.csv public-output/team_summary.csv
+      - name: Save the public image output
+        uses: actions/upload-artifact@v6
+        with:
+          name: nba-public-image-${{ github.run_number }}
+          path: |
+            public-output/team_summary.csv
+            public-run-metrics.txt
+          if-no-files-found: error

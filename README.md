@@ -74,7 +74,8 @@ summary rows.
 
 The run counts and elapsed time are printed each time the script runs. I also
 published version `1.0.0` of the image to GitHub Container Registry. You can
-run that image without building it yourself. From the repo folder, use:
+run that [public image](https://github.com/Jiaming-aYan/nba-etl-pipeline/pkgs/container/nba-etl-pipeline)
+without building it yourself or signing in to GHCR. From the repo folder, use:
 
 **Windows PowerShell:**
 
@@ -92,6 +93,10 @@ docker run --rm --mount "type=bind,source=$(pwd)/output,target=/app/output" ghcr
 
 A GitHub Actions runner also pulls the published image, runs it in the cloud,
 checks the CSV, and saves the output and run counts as a downloadable artifact.
+The [release run](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46528851282)
+shows the image being published and run. I also kept a copy of that run's files
+in [`evidence/`](evidence/). The regular build check runs the public image on a
+new cloud runner without signing in to GHCR.
 
 ## Credits and license
 

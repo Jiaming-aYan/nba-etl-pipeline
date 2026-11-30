@@ -1,0 +1,7 @@
+records_read: 12
+records_rejected: 0
+duplicates_removed: 0
+non_nba_filtered: 0
+records_written: 2
+elapsed_seconds: 0.006
+output: output/team_summary.csv
