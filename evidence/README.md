@@ -1,9 +1,12 @@
 # Cloud run evidence
 
-I ran the published `1.0.1` image in GitHub Actions on November 30, 2026.
-The [run page](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46531230257)
-shows the image being pushed to GHCR, then pulled without signing in and run
-on a second cloud runner. The job checked the output against
-`expected/team_summary.csv` and uploaded it as the `nba-cloud-run-2` artifact.
+This folder has the saved results from the GitHub Actions run on November 30,
+2026. A second cloud computer downloaded image version `1.0.1` from GHCR
+without signing in, ran it, and checked the CSV against
+`expected/team_summary.csv`. The steps are on the
+[run page](https://github.com/Jiaming-aYan/nba-etl-pipeline/actions/runs/46531230257).
 
-The CSV and text file here are copies of the two files in that artifact.
+- `team_summary.csv` is the result from that run.
+- `run_metrics.txt` shows the row counts and time taken.
+
+These are copies of the files saved as `nba-cloud-run-2` on the run page.
