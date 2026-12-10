@@ -116,3 +116,4 @@ Basketball-Reference as the source of the game information.
 The data uses a CC BY 4.0 license. The code in this project uses an MIT license.
 [Data license](https://github.com/fivethirtyeight/data/blob/master/README.md),
 [code license](LICENSE).
+I used AI to help with parts of the Python code. It also helped me understand errors and improve the project explanations
