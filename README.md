@@ -8,8 +8,7 @@ run the project with the sample already in this repo.
 
 ## The data
 
-The sample is in `data/nba_2015_finals.csv`. I took it from FiveThirtyEight's
-[Historical NBA Elo data](https://github.com/fivethirtyeight/data/blob/master/nba-elo/README.md).
+The sample is in `data/nba_2015_finals.csv`.
 I kept the rows whose `game_id` starts with `201506` and whose teams are `CLE`
 and `GSW`. I kept the original values. No account, API key, or live download
 is needed to run it.
@@ -25,8 +24,8 @@ is needed to run it.
    `output` folder is mounted from your computer, so the file is still there
    after Docker stops.
 
-The sample itself has no made-up bad rows. The tests make a few small bad and
-duplicate rows to check that the code handles them.
+The tests include missing scores and duplicate rows to check how the pipeline
+handles them.
 
 ## Run it
 
@@ -73,8 +72,7 @@ summary rows.
 
 ## Extra credit runs
 
-The run counts and elapsed time are printed each time the script runs. I also
-published version `1.0.1` of the image to GitHub Container Registry. You can
+I published version `1.0.1` of the image to GitHub Container Registry. You can
 run that [public image](https://github.com/Jiaming-aYan/nba-etl-pipeline/pkgs/container/nba-etl-pipeline)
 without building it yourself or signing in to GHCR. From the repo folder, use:
 
